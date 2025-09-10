@@ -3,7 +3,9 @@ import ReactDOM from 'react-dom/client';
 import './index.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
-import { SocketProvider } from './contexts/SocketContext';
+// import { SocketProvider } from './contexts/SocketContext';
+import {socket} from './Socket'
+import { SocketContext } from './contexts/SocketContext';
 import { CartProvider } from './contexts/CartContext';
 
 // Suppress ResizeObserver warnings (common with Material-UI)
@@ -35,11 +37,11 @@ window.addEventListener('unhandledrejection', function(event) {
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
-    <SocketProvider>
+    <SocketContext.Provider value={socket}>
       <CartProvider>
         <App />
       </CartProvider>
-    </SocketProvider>
+    </SocketContext.Provider>
   </React.StrictMode>
 );
 
